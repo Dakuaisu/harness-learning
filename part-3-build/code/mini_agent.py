@@ -59,25 +59,25 @@ def list_files(path: str = ".") -> str:
 
 
 def read_file(path: str) -> str:
-    return safe_path(path).read_text()
+    return safe_path(path).read_text(encoding="utf-8")
 
 
 def write_file(path: str, content: str) -> str:
     file = safe_path(path)
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(content)
+    file.write_text(content, encoding="utf-8")
     return f"Wrote {len(content)} characters to {path}"
 
 
 def edit_file(path: str, old_text: str, new_text: str) -> str:
     file = safe_path(path)
-    text = file.read_text()
+    text = file.read_text(encoding="utf-8")
     count = text.count(old_text)
     if count == 0:
         raise ValueError("old_text was not found. Read the file first and copy the text exactly.")
     if count > 1:
         raise ValueError(f"old_text appears {count} times. Include more surrounding lines so it is unique.")
-    file.write_text(text.replace(old_text, new_text))
+    file.write_text(text.replace(old_text, new_text), encoding="utf-8")
     return f"Edited {path}"
 
 
@@ -199,7 +199,7 @@ How to work:
     for name in ("AGENTS.md", "CLAUDE.md"):
         memory_file = WORKSPACE / name
         if memory_file.exists():
-            prompt += f"\n\n# Project notes from {name}\n{memory_file.read_text()}"
+            prompt += f"\n\n# Project notes from {name}\n{memory_file.read_text(encoding='utf-8')}"
     return prompt
 
 

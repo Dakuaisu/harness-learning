@@ -59,7 +59,7 @@ Each tool is an ordinary Python function:
 
 ```python
 def read_file(path: str) -> str:
-    return safe_path(path).read_text()
+    return safe_path(path).read_text(encoding="utf-8")
 ```
 
 Then there's a **description for the model**, the thing it actually sees:
@@ -144,7 +144,7 @@ def build_system_prompt() -> str:
     for name in ("AGENTS.md", "CLAUDE.md"):
         memory_file = WORKSPACE / name
         if memory_file.exists():
-            prompt += f"\n\n# Project notes from {name}\n{memory_file.read_text()}"
+            prompt += f"\n\n# Project notes from {name}\n{memory_file.read_text(encoding='utf-8')}"
     return prompt
 
 SYSTEM_PROMPT = build_system_prompt()    # built ONCE and kept frozen
